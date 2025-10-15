@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-modul Pecahan dan Operasi Hitung — Final</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fcfbfe; --card:#ffffff; --accent:#c9a9e9; --accent-2:#f9cbe7;
+      --mint:#e7e3fa; --peach:#fce4ec; --muted:#746e8c;
+    
+      --bg: #fbfbfb;
+      --card: #ffffff;
+      --accent: #8ec5ff; /* blue pastel */
+      --peach: #ffe6d5;
+      --mint: #c7f9e3;
+      --cream: #fff8e6;
+      --muted: #6b7280;
+      --text: #0b2545;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#fbfdff,#ffffff);color:var(--text);margin:0;padding:28px}
+    .container{max-width:1100px;margin:0 auto}
+
+    /* COVER */
+    .cover{display:flex;gap:20px;align-items:center;background:linear-gradient(90deg,var(--mint),var(--peach));padding:28px;border-radius:16px;color:#05354a}
+    .cover .left{flex:1}
+    .cover h1{margin:0;font-size:32px}
+    .cover p{margin:8px 0 0;color:#073b4c}
+    .credit{margin-top:12px;font-weight:600;color:#073b4c}
+    .illustration{width:320px;height:200px}
+
+    /* NAV */
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn-ghost{background:transparent;border:1px solid rgba(2,6,23,0.06);color:var(--text);padding:8px 12px;border-radius:10px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* CARD */
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(9,30,66,0.06);margin-bottom:18px}
+
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+    /* Visualizer */
+    .fraction-vis{display:flex;gap:16px;align-items:center}
+    .pie{width:220px;height:220px}
+    #rects{width:100%;height:50px}
+
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type=range]{width:100%}
+    input[type=text]{padding:8px;border-radius:8px;border:1px solid #e6eef8;width:160px}
+
+    .math{font-family:Georgia,serif;background:#f1f5f9;padding:6px 10px;border-radius:6px;display:inline-block}
+
+    .exercise ol{padding-left:18px}
+    .feedback{margin-top:8px;font-weight:600}
+    .solution{background:var(--cream);padding:10px;border-radius:8px;margin-top:8px;border-left:4px solid #ffc67d;display:none}
+
+    footer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- COVER -->
+    <div class="cover">
+      <div class="left">
+        <h1>E-Modul: Pecahan dan Operasi Hitung</h1>
+        <p class="small">Materi interaktif — visual, latihan otomatis, dan pembahasan langkah demi langkah.</p>
+        <div class="credit">Disusun oleh Nita Apriliani</div>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <!-- Inline cartoon-style SVG illustration (pastel) -->
+        <svg viewBox="0 0 360 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fff0f0"/><stop offset="1" stop-color="#fff7e6"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="240" rx="12" fill="#fff" stroke="#ffeedd"/>
+          <!-- child character -->
+          <g transform="translate(40,32)">
+            <circle cx="48" cy="36" r="26" fill="#f1f8ff" stroke="#cfe7f7"/>
+            <circle cx="48" cy="36" r="10" fill="#ffd3b6"/>
+            <path d="M28 58 q20 18 40 0" stroke="#ffd3b6" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="14" y="74" width="68" height="40" rx="8" fill="#cfeff2"/>
+            <text x="48" y="102" text-anchor="middle" font-size="10" fill="#073b4c">Anak</text>
+          </g>
+          <!-- pizza -->
+          <g transform="translate(170,30)">
+            <circle cx="48" cy="48" r="42" fill="#ffe6b3" stroke="#ffd3a5"/>
+            <path d="M48 6 A42 42 0 0 1 90 48 L48 48 Z" fill="#ffd3a5"/>
+            <circle cx="36" cy="40" r="4" fill="#ff9f80"/>
+            <circle cx="64" cy="56" r="4" fill="#ff9f80"/>
+            <text x="48" y="110" text-anchor="middle" font-size="10" fill="#073b4c">Pizza</text>
+          </g>
+          <!-- cake slice -->
+          <g transform="translate(58,140)">
+            <path d="M0 40 L20 0 L40 40 Z" fill="#ffd3e0" stroke="#f8c2d0"/>
+            <rect x="6" y="40" width="28" height="18" rx="4" fill="#fff" stroke="#ffe6d5"/>
+            <text x="20" y="72" text-anchor="middle" font-size="10" fill="#073b4c">Kue</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav">
+      <button class="btn-ghost" onclick="document.getElementById('intro').scrollIntoView()">Intro</button>
+      <button class="btn-ghost" onclick="document.getElementById('jenis').scrollIntoView()">Jenis Pecahan</button>
+      <button class="btn-ghost" onclick="document.getElementById('vis').scrollIntoView()">Visualisasi</button>
+      <button class="btn-ghost" onclick="document.getElementById('operasi').scrollIntoView()">Operasi</button>
+      <button class="btn-ghost" onclick="document.getElementById('latihan').scrollIntoView()">Latihan</button>
+      <button class="btn" onclick="document.getElementById('otomatis').scrollIntoView()">Latihan Otomatis</button>
+    </div>
+
+    <!-- INTRO -->
+    <section id="intro" class="card">
+      <h2>1. Apa itu Pecahan?</h2>
+      <p>Pecahan adalah bilangan yang menunjukkan bagian dari keseluruhan. Ditulis <span class="math">a/b</span> (a = pembilang, b = penyebut).</p>
+      <ul class="small">
+        <li>Contoh: <strong>1/4</strong> artinya 1 dari 4 bagian.</li>
+        <li>Gunakan gambar pizza atau kue untuk memudahkan pemahaman.</li>
+      </ul>
+    </section>
+
+    <!-- JENIS -->
+    <section id="jenis" class="card">
+      <h2>2. Jenis-Jenis Pecahan</h2>
+      <div class="grid">
+        <div>
+          <p><strong>Pecahan Biasa</strong> — pembilang &lt; penyebut. (Contoh: 3/4)</p>
+          <p><strong>Pecahan Campuran</strong> — gabungan bilangan bulat & pecahan. (Contoh: 2 1/2)</p>
+          <p><strong>Pecahan Senilai</strong> — bentuk berbeda tapi nilai sama. (Contoh: 1/2 = 2/4)</p>
+        </div>
+        <div>
+          <p><strong>Pecahan Desimal</strong> — ditulis dengan koma. (Contoh: 0,5 = 1/2)</p>
+          <p><strong>Pecahan Persen</strong> — dari 100. (Contoh: 25% = 25/100 = 1/4)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUALISASI -->
+    <section id="vis" class="card">
+      <h2>3. Visualisasi Pecahan (Coba Sendiri)</h2>
+      <p class="small">Geser untuk ubah penyebut & pembilang, lihat bagian yang berwarna.</p>
+      <div class="grid">
+        <div>
+          <label>Penyebut (b)</label>
+          <input id="den" type="range" min="2" max="12" value="4">
+          <div class="small">Penyebut: <span id="denVal">4</span></div>
+
+          <label style="margin-top:8px">Pembilang (a)</label>
+          <input id="num" type="range" min="0" max="12" value="1">
+          <div class="small">Pembilang: <span id="numVal">1</span></div>
+        </div>
+
+        <div>
+          <div class="fraction-vis">
+            <svg class="pie" id="pie" viewBox="0 0 200 200" role="img" aria-label="Visualisasi pecahan"></svg>
+            <div style="min-width:140px">
+              <div style="font-size:18px;font-weight:700">Pecahan</div>
+              <div class="math" id="fractionText">1/4</div>
+              <div class="small" style="margin-top:8px">Juga ditunjukkan sebagai kotak di bawah.</div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <svg id="rects" width="100%" height="50" viewBox="0 0 300 50"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERASI -->
+    <section id="operasi" class="card">
+      <h2>4. Operasi Hitung Pecahan</h2>
+      <h3>Penjumlahan & Pengurangan</h3>
+      <p class="small">Jika penyebut sama: jumlahkan/kurangi pembilang. Jika berbeda: samakan penyebut dulu.</p>
+      <h3>Perkalian</h3>
+      <p class="small">Kali pembilang × pembilang dan penyebut × penyebut.</p>
+      <h3>Pembagian</h3>
+      <p class="small">Balik pecahan pembagi lalu kalikan.</p>
+
+      <hr>
+      <div>
+        <h3>Contoh Interaktif — Samakan Penyebut</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+          <div>
+            <label>Masukkan pecahan 1</label>
+            <input id="e1" type="text" value="1/4" aria-label="pecahan1">
+          </div>
+          <div>
+            <label>Masukkan pecahan 2</label>
+            <input id="e2" type="text" value="1/2" aria-label="pecahan2">
+          </div>
+          <div>
+            <button class="btn" id="btnSolveAdd">Hitung +</button>
+            <button class="btn-ghost" id="btnExplainAdd">Lihat Langkah</button>
+          </div>
+        </div>
+        <div id="solveAddOut" class="small" style="margin-top:10px"></div>
+        <div id="solveAddSteps" class="solution" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section id="latihan" class="card">
+      <h2>5. Latihan</h2>
+      <p class="small">Coba jawaban, lalu tekan <em>Periksa</em>. Untuk melihat pembahasan semua soal tekan <strong>Lihat Semua Pembahasan</strong>.</p>
+
+      <ol class="exercise">
+        <li> 2/3 + 1/6 = <input id="q1" type="text"> <button data-q="1" class="btn btn-check">Periksa</button><div id="f1" class="feedback small"></div><div id="s1" class="solution"></div></li>
+        <li style="margin-top:10px"> 3/4 - 1/2 = <input id="q2" type="text"> <button data-q="2" class="btn btn-check">Periksa</button><div id="f2" class="feedback small"></div><div id="s2" class="solution"></div></li>
+        <li style="margin-top:10px"> 1/2 × 2/5 = <input id="q3" type="text"> <button data-q="3" class="btn btn-check">Periksa</button><div id="f3" class="feedback small"></div><div id="s3" class="solution"></div></li>
+        <li style="margin-top:10px"> 3/5 ÷ 3/10 = <input id="q4" type="text"> <button data-q="4" class="btn btn-check">Periksa</button><div id="f4" class="feedback small"></div><div id="s4" class="solution"></div></li>
+        <li style="margin-top:10px"> Ubah 1 1/2 menjadi pecahan biasa = <input id="q5" type="text"> <button data-q="5" class="btn btn-check">Periksa</button><div id="f5" class="feedback small"></div><div id="s5" class="solution"></div></li>
+        <li style="margin-top:10px"> 2/3 + 2/3 = <input id="q6" type="text"> <button data-q="6" class="btn btn-check">Periksa</button><div id="f6" class="feedback small"></div><div id="s6" class="solution"></div></li>
+      </ol>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn-ghost" id="revealKeyBtn">Tampilkan Kunci Jawaban</button>
+        <button class="btn" id="revealAllExplain">Lihat Semua Pembahasan</button>
+        <div id="key" class="small" style="margin-top:8px;display:none"></div>
+      </div>
+    </section>
+
+    <!-- OTOMATIS -->
+    <section id="otomatis" class="card">
+      <h2>6. Latihan Otomatis</h2>
+      <p class="small">Tekan tombol untuk membuat 5 soal acak. Setiap soal bisa diperiksa dan pembahasannya muncul otomatis.</p>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <button class="btn" id="btnGenerate">Buat Soal Baru</button>
+        <button class="btn-ghost" id="btnExplainAuto">Lihat Pembahasan Soal Otomatis</button>
+      </div>
+      <div id="autoQuestions"></div>
+    </section>
+
+    <section class="card">
+      <h2>7. Kiat Mengajar & Penutup</h2>
+      <ul class="small">
+        <li>Gunakan alat peraga (kertas pizza/kotak) untuk membantu visualisasi.</li>
+        <li>Berikan soal bertahap: mudah → sedang → tantangan.</li>
+      </ul>
+    </section>
+
+    <footer>Jika ingin versi PDF atau file .html yang sudah dikemas, minta saja — aku bantu siapkan file siap upload.</footer>
+  </div>
+
+  <script>
+    // ---- Utilities ----
+    function gcd(a,b){return b?gcd(b,a%b):a}
+    function simplify(n,d){ if(d===0) return [n,d]; const g=gcd(Math.abs(n),Math.abs(d)); return [n/g, d/g]; }
+    function lcm(a,b){return Math.abs(a/gcd(a,b)*b)}
+
+    // ---- Visualisasi ----
+    const den = document.getElementById('den');
+    const num = document.getElementById('num');
+    const denVal = document.getElementById('denVal');
+    const numVal = document.getElementById('numVal');
+    const pie = document.getElementById('pie');
+    const fractionText = document.getElementById('fractionText');
+    const rects = document.getElementById('rects');
+
+    function drawPie(){
+      const d = parseInt(den.value,10);
+      const n = parseInt(num.value,10);
+      denVal.textContent = d; numVal.textContent = n; fractionText.textContent = n + '/' + d;
+      while(pie.firstChild) pie.removeChild(pie.firstChild);
+      const base = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      base.setAttribute('cx',100); base.setAttribute('cy',100); base.setAttribute('r',90);
+      base.setAttribute('fill','#fff'); base.setAttribute('stroke','#e6eef8'); base.setAttribute('stroke-width',2);
+      pie.appendChild(base);
+      if(d===0) return;
+      const sliceAngle = 2*Math.PI/d;
+      for(let i=0;i<d;i++){
+        const start = -Math.PI/2 + i*sliceAngle;
+        const end = start + sliceAngle;
+        const x1 = 100 + 90*Math.cos(start);
+        const y1 = 100 + 90*Math.sin(start);
+        const x2 = 100 + 90*Math.cos(end);
+        const y2 = 100 + 90*Math.sin(end);
+        const large = sliceAngle>Math.PI ? 1:0;
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        const dAttr = `M100 100 L ${x1} ${y1} A 90 90 0 ${large} 1 ${x2} ${y2} Z`;
+        path.setAttribute('d',dAttr);
+        path.setAttribute('fill', i < n ? '#bfe8ff' : '#ffffff');
+        path.setAttribute('stroke','#e6eef8'); path.setAttribute('stroke-width',1);
+        pie.appendChild(path);
+      }
+      while(rects.firstChild) rects.removeChild(rects.firstChild);
+      const width = 280; const height = 40; const w = width/d;
+      for(let i=0;i<d;i++){
+        const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rect.setAttribute('x',10 + i*w);
+        rect.setAttribute('y',10);
+        rect.setAttribute('width',w-2);
+        rect.setAttribute('height',height-16);
+        rect.setAttribute('fill', i < n ? '#bfe8ff' : '#ffffff');
+        rect.setAttribute('stroke','#cfe7f7');
+        rects.appendChild(rect);
+      }
+    }
+    den.addEventListener('input',()=>{ if(parseInt(num.value)>parseInt(den.value)) num.value = den.value; drawPie(); });
+    num.addEventListener('input',()=>{ if(parseInt(num.value)>parseInt(den.value)) num.value = den.value; drawPie(); });
+    drawPie();
+
+    // ---- Fraction parsing & solving (robust) ----
+    function parseFracInput(str){
+      if(typeof str !== 'string') throw new Error('Input harus string');
+      str = str.trim(); if(str.length===0) throw new Error('Input kosong');
+      if(str.includes(' ')){
+        const parts = str.split(' ');
+        const whole = parseInt(parts[0],10);
+        const frac = parts[1].split('/');
+        return [whole*parseInt(frac[1],10) + parseInt(frac[0],10), parseInt(frac[1],10)];
+      }
+      if(str.includes('/')){ const p=str.split('/'); return [parseInt(p[0],10), parseInt(p[1],10)]; }
+      return [parseInt(str,10),1];
+    }
+
+    function solveAdd(){
+      const a = document.getElementById('e1').value; const b = document.getElementById('e2').value;
+      try{
+        const f1 = parseFracInput(a); const f2 = parseFracInput(b);
+        const L = lcm(f1[1], f2[1]);
+        const r1 = f1[0]* (L/f1[1]); const r2 = f2[0]* (L/f2[1]);
+        const sum = r1 + r2; const simp = simplify(sum, L);
+        document.getElementById('solveAddOut').textContent = `${r1}/${L} + ${r2}/${L} = ${sum}/${L} → disederhanakan = ${simp[0]}/${simp[1]}`;
+        document.getElementById('solveAddSteps').textContent = `Langkah: Samakan penyebut → ubah ke ${r1}/${L} + ${r2}/${L} → jumlahkan jadi ${sum}/${L} → sederhanakan → ${simp[0]}/${simp[1]}`;
+        document.getElementById('solveAddSteps').style.display = 'block';
+      }catch(e){ document.getElementById('solveAddOut').textContent = 'Input tidak valid. Gunakan format 1/2 atau 2 1/2.'; }
+    }
+
+    document.getElementById('btnSolveAdd').addEventListener('click', solveAdd);
+    document.getElementById('btnExplainAdd').addEventListener('click', ()=>{
+      const steps = document.getElementById('solveAddSteps');
+      steps.style.display = steps.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // ---- Exercises ----
+    const answers = {1:'5/6',2:'1/4',3:'1/5',4:'2',5:'3/2',6:'4/3'};
+    const explanations = {
+      1:'2/3 + 1/6 → samakan penyebut 6 → 4/6 + 1/6 = 5/6',
+      2:'3/4 - 1/2 → 3/4 - 2/4 = 1/4',
+      3:'1/2 × 2/5 = 2/10 = 1/5',
+      4:'3/5 ÷ 3/10 = 3/5 × 10/3 = 10/5 = 2',
+      5:'1 1/2 = (1×2 +1)/2 = 3/2',
+      6:'2/3 + 2/3 = 4/3'
+    };
+
+    function norm(s){ return String(s).replace(/\s+/g,''); }
+    function toND(s){ if(s.includes('/')){ const p=s.split('/'); return [parseInt(p[0],10), parseInt(p[1],10)]; } return [parseInt(s,10),1]; }
+    function equivalent(a,b){ const A=toND(a), B=toND(b); const sA=simplify(A[0],A[1]), sB=simplify(B[0],B[1]); return sA[0]===sB[0] && sA[1]===sB[1]; }
+
+    document.querySelectorAll('.btn-check').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const idx = parseInt(btn.getAttribute('data-q'),10);
+        const qEl = document.getElementById('q'+idx); const out = document.getElementById('f'+idx); const sol = document.getElementById('s'+idx);
+        const q = qEl.value.trim(); if(q.length===0){ out.textContent='Isi jawaban terlebih dahulu.'; out.style.color='var(--muted)'; return; }
+        if(equivalent(norm(q), answers[idx])){ out.textContent = 'Betul!'; out.style.color='#059669'; } else { out.textContent='Belum tepat.'; out.style.color='#dc2626'; }
+        sol.style.display='block'; sol.textContent = explanations[idx];
+      });
+    });
+
+    document.getElementById('revealKeyBtn').addEventListener('click', ()=>{
+      const k = document.getElementById('key'); k.style.display='block'; k.innerHTML = Object.keys(answers).map(i=>`${i}. ${answers[i]} — ${explanations[i]}`).join('<br>');
+    });
+
+    document.getElementById('revealAllExplain').addEventListener('click', ()=>{
+      for(let i=1;i<=6;i++){ document.getElementById('s'+i).style.display='block'; document.getElementById('s'+i).textContent = explanations[i]; }
+    });
+
+    // ---- Auto questions generator ----
+    function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+    function generateQuestion(){ return { a:[randInt(1,7), randInt(2,9)], b:[randInt(1,7), randInt(2,9)], op:['+','-','×','÷'][randInt(0,3)] } }
+    function fracToStr(f){ return `${f[0]}/${f[1]}` }
+    function compute([n1,d1],[n2,d2],op){
+      switch(op){
+        case '+':{ const L=lcm(d1,d2); const r1=n1*(L/d1), r2=n2*(L/d2); return simplify(r1+r2, L); }
+        case '-':{ const L=lcm(d1,d2); const r1=n1*(L/d1), r2=n2*(L/d2); return simplify(r1-r2, L); }
+        case '×': return simplify(n1*n2, d1*d2);
+        case '÷': return simplify(n1*d2, d1*n2);
+      }
+    }
+
+    function generateExplanation(a,b,op,ans){
+      const aStr = fracToStr(a), bStr = fracToStr(b);
+      if(op==='+'||op==='-'){
+        const L = lcm(a[1], b[1]); const r1=a[0]*(L/a[1]), r2=b[0]*(L/b[1]); return `Samakan penyebut menjadi ${L}: ${r1}/${L} ${op} ${r2}/${L} = ${ (op==='+'? r1+r2 : r1-r2) }/${L} → disederhanakan menjadi ${ans[0]}/${ans[1]}`;
+      }
+      if(op==='×') return `Kalikan: ${aStr} × ${bStr} = ${a[0]*b[0]}/${a[1]*b[1]} → disederhanakan = ${ans[0]}/${ans[1]}`;
+      return `Pembagian: balik pecahan kedua → ${aStr} × ${b[1]}/${b[0]} = ${a[0]*b[1]}/${a[1]*b[0]} → disederhanakan = ${ans[0]}/${ans[1]}`;
+    }
+
+    function renderAuto(){
+      const container = document.getElementById('autoQuestions'); container.innerHTML='';
+      for(let i=1;i<=5;i++){
+        const q = generateQuestion(); const id = `auto${i}`;
+        const html = `<div style="margin-bottom:12px;padding:12px;border-radius:8px;background:linear-gradient(90deg,#fff,#f7fbff);">
+          <div style="font-weight:600">${i}. ${fracToStr(q.a)} ${q.op} ${fracToStr(q.b)} =</div>
+          <div style="margin-top:8px">Jawab: <input id='${id}' type='text' placeholder='n/d' style='width:110px;padding:6px;border-radius:6px;border:1px solid #e6eef8'> <button class='btn-ghost' data-i='${i}'>Periksa</button></div>
+          <div id='res${i}' class='small' style='margin-top:8px'></div>
+          <div id='ex${i}' class='solution' style='display:none'></div>
+        </div>`;
+        container.insertAdjacentHTML('beforeend', html);
+        const ans = compute(q.a, q.b, q.op);
+        container.querySelector(`[data-i='${i}']`).addEventListener('click', ()=>{
+          const user = document.getElementById(id).value.trim(); const res = document.getElementById('res'+i); const ex = document.getElementById('ex'+i);
+          const parsed = (user.includes('/')) ? user.split('/').map(x=>parseInt(x,10)) : [parseInt(user,10),1];
+          if(!parsed[0]||!parsed[1]){ res.textContent='Isi dengan format n/d'; res.style.color='#d97706'; return; }
+          const ok = (simplify(parsed[0],parsed[1])[0]===ans[0] && simplify(parsed[0],parsed[1])[1]===ans[1]);
+          res.textContent = ok? `✅ Benar (${ans[0]}/${ans[1]})` : `❌ Salah, seharusnya ${ans[0]}/${ans[1]}`;
+          ex.style.display='block'; ex.textContent = `Pembahasan: ${generateExplanation(q.a,q.b,q.op,ans)}`;
+        });
+      }
+    }
+
+    document.getElementById('btnGenerate').addEventListener('click', renderAuto);
+    document.getElementById('btnExplainAuto').addEventListener('click', ()=>{
+      document.querySelectorAll('#autoQuestions .solution').forEach(el=>el.style.display='block');
+    });
+
+    // expose for debugging
+    window._debug = { drawPie, solveAdd, renderAuto };
+  </script>
+</body>
+</html>
